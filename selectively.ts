@@ -3,7 +3,6 @@ import { And, and } from "./And"
 import { Any, any } from "./Any"
 import { Contains, contains } from "./Contains"
 import { Criteria } from "./Criteria"
-import { Definition } from "./Definition"
 import { EndsWith, endsWith } from "./EndsWith"
 import { Every, every } from "./Every"
 import { FunctionCall } from "./FunctionCall"
@@ -39,12 +38,12 @@ function filter<T>(criteria: Criteria, value: T[]): T[] {
 	return c.filter(value)
 }
 
+export type { Definition } from "./Definition"
 export {
 	And,
 	Any,
 	Criteria,
 	Contains,
-	Definition,
 	EndsWith,
 	Every,
 	FunctionCall,

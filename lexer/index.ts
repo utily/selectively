@@ -1,6 +1,6 @@
 import { Error, IO, Utilities } from "@cogneco/mend"
 import { Source } from "./Source"
-import { Token } from "./Token"
+import type { Token } from "./Token"
 
 function tokenize(
 	reader: IO.Reader | string,
@@ -28,4 +28,5 @@ function tokenize(
 	})
 }
 
-export { Source, Token, tokenize }
+export type { Token }
+export { Source, tokenize }

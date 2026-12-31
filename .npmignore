@@ -1,4 +1,5 @@
 .vscode
+test/
 **/*.spec.js
 **/*.spec.ts
 coverage

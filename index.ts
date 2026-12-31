@@ -2,7 +2,6 @@ import "./Always"
 import { And, and } from "./And"
 import { Any, any } from "./Any"
 import { Criteria } from "./Criteria"
-import { Definition } from "./Definition"
 import { EndsWith, endsWith } from "./EndsWith"
 import { Every, every } from "./Every"
 import { FunctionCall } from "./FunctionCall"
@@ -37,12 +36,12 @@ function filter<T>(criteria: Criteria, value: T[]): T[] {
 	const c = create(criteria)
 	return c.filter(value)
 }
+export type { Definition } from "./Definition"
 export * as selectively from "./selectively"
 export {
 	And,
 	Any,
 	Criteria,
-	Definition,
 	EndsWith,
 	Every,
 	FunctionCall,

@@ -23,7 +23,7 @@
 				"types": "./dist/types/index.d.ts"
 			},
 			"require": {
-				"default": "./dist/cjs/index.js",
+				"default": "./dist/cjs/index.cjs",
 				"types": "./dist/types/index.d.ts"
 			}
 		}
@@ -37,12 +37,12 @@
 	"scripts": {
 		"lint": "eslint --max-warnings=0 '**/*.{ts,tsx}'",
 		"fix": "eslint '**/*.{ts,tsx}' --fix",
-		"build": "rimraf dist/* && tsc -p tsconfig.mjs.json && tsc -p tsconfig.cjs.json",
-		"test": "vitest --run",
+		"build": "vite build && tsc -p tsconfig.mjs.json --emitDeclarationOnly",
+		"test": "npm run build && node --test test/package.test.cjs && vitest --run",
 		"coverage": "vitest --coverage",
 		"prepare": "npm run build",
 		"clean": "rimraf dist node_modules coverage",
-		"verify": "npm run build && npm run test && npm run lint && npm audit",
+		"verify": "npm run test && npm run lint && npm audit",
 		"dev": "watch 'npm run build' ."
 	},
 	"devDependencies": {
